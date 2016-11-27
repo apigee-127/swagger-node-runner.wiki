@@ -52,6 +52,33 @@ function myOperation(ctx, next) {
 }
 ```
 
-## Selecting controller interface
+## Automatic Detection
 
-TBD
+Automatic detection should be activated deliberately (the default is `middleware`).
+When automatic detection is applied - operation methods with arity of 3 will be invoked as `ctrl.operation(req,res,next)`, 
+and operation methods with arity of 2 will be invoked as `ctrl.operation(ctx,next)`.
+
+
+## How `swagger-node-runner` knows what interface to work with?
+
+It looks on the following places:
+1. `x-controllers-interface` attribute on the operation
+2. `x-controllers-interface` attribute on the path
+3. `x-controllers-interface` attribute on the open-api root
+4. `fittingDef.controllersInterface` attribute in fitting-definition of the `swagger_router` fitting
+5. Defaults to `middleware`
+
+The values that are expected in all of these places are:
+ - `pipe` - for Pipe Interface
+ - `middleware` - for Middleware Interface
+ - `auto-detect` - for Automatic Detection of Interface Type
+
+All this resolving happens only once, during server load-time. If the value is not legal - an error is passed and the sever startup is halted - with the exception of auto-detect, where final detection is done lazily just before invocation. (we could actually move it to load time too... PR anybody?)
+
+This means you can have a default for your entire server (point 3, 4 or 5), 
+a default for all operations in a given path - traditionally but not necessarily of same controller (point 2), 
+and an add-hock cascading value for a method of a specific operation (point 1).
+
+
+
+
