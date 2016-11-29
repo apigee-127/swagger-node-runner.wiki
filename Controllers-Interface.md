@@ -78,7 +78,7 @@ All this resolving happens only once, during server load-time - with the excepti
 
 This means you can have 
  - a default for your entire server (point 3, 4 or 5), 
- - a cascading default for all operations in a given path - traditionally but not necessarily implemented by the same controller (point 2), 
+ - a cascading default for all operations in a given path - traditionally but not necessarily are implemented by the same controller (point 2), 
  - and final word - a cascading value for a specific method of a specific operation (point 1).
 
 
