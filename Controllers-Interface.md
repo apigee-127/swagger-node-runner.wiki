@@ -63,9 +63,9 @@ and operation methods with arity of 2 will be invoked as `ctrl.operation(ctx,nex
 
 It looks on the following places, and stops with the first value it finds:
 
- 1. `x-controllers-interface` attribute on the operation
- 2. `x-controllers-interface` attribute on the path
- 3. `x-controllers-interface` attribute on the open-api root
+ 1. `x-controller-interface` attribute on the operation
+ 2. `x-controller-interface` attribute on the path
+ 3. `x-controller-interface` attribute on the open-api root
  4. `fittingDef.controllersInterface` attribute in fitting-definition of the `swagger_router` fitting
  5. Defaults to `middleware`
 
