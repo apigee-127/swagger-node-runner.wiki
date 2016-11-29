@@ -30,7 +30,7 @@ This alternative to the middleware interface comes to increase reuse and testabi
 It persues the following goals (not all of which are fully accomplished, but are under
 work):
   - let the `ctx` be a basis for dependency injection
-  - isolate the handlers from web-context, letting you reuse the same code in CLI or message-queue consumer
+  - isolate the handlers from web-context, letting you reuse the same code in CLI or message-queue consumer, and - of course - test context
 
 As of the time of writing this page, only the first step was taken: isolate from `ctx.response`.
 Better isolation from `ctx.request` is still in design/progress.
