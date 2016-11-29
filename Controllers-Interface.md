@@ -8,7 +8,7 @@ This is the interface the project initially launched with. It is the default int
 
 With this style, user controllers should look like this:
 
-```
+```javascript
 module.exports = {
   myOperation
 }
@@ -36,7 +36,7 @@ As of the time of writing this page, only the first step was taken: isolate from
 Better isolation from `ctx.request` is still in design/progress.
 
 With this style, user controllers should look like this:
-```
+```javascript
 module.exports = {
   myOperation
 }
