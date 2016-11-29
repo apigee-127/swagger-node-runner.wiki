@@ -74,7 +74,7 @@ The values that are acceptable in all of these places are:
  - `middleware` - for Middleware Interface
  - `auto-detect` - for Automatic Detection of Interface Type
 
-All this resolving happens only once, during server load-time. If the value is not legal - an error is passed and the sever startup is halted - with the exception of auto-detect, where final detection is done lazily just before invocation. (we could actually move it to load time too... PR anybody?)
+All this resolving happens only once, during server load-time - with the exception of auto-detect, where final detection is done lazily just before invocation (we could actually move it to load time too... PR anybody?). In any case, if the value is not any of the above - an error is passed in server load-time and the sever startup is halted.
 
 This means you can have 
  - a default for your entire server (point 3, 4 or 5), 
