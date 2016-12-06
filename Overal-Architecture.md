@@ -30,4 +30,4 @@ Open-api spec is a text format to describe the operations parameters, responses 
 ## Configuration
 `swagger-node-runner` relays on the package `config`, which basically expects a set of cascading files that end up as a model of active values per environment.
 `swagger-node-runner` expects a root key called `swagger`, and in it sections that pass to it's respective parts, the bigger of which is `swagger.bagpipes` section - that naturally is passed to `bagpipes`.
-
+Here the beauty of the power of `bagpipes` emerges, as a user can insert his own extensions and add-hock adapters in the flow as atomic steps, unaware of the environment - and hence easily proofed and tested. These extensions can be project-code, and node packages (both proprietary or open-source)
