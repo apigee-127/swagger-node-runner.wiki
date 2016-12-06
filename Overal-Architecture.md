@@ -3,7 +3,7 @@ To make the best out of `swagger-node-runner`, one needs to understand the movin
 ![Overal Architecture](https://docs.google.com/drawings/d/1C9VF0RqT3le-4b2AYfh-XdhC4j1KAMZG5V8xOXBOg5E/pub?w=948&h=793)
 
 ## Flow Managment
-Request-Processing Flow is depicted in the drawing with dark blue arrows, one can follow the request flow, as it starts and ends from the clients on the right. However, to get to that - the system should be ready, where initiation flow is depicted by yellow arrows. To make sense of all the details there, one should distinct between few layers.
+**Request-Processing Flow** is depicted in the drawing with dark blue arrows, one can follow the request flow, as it starts and ends from the clients on the right. However, to get to that - the system should be ready, where **Initiation Flow** is depicted by yellow arrows. To make sense of all the details there, one should distinct between few layers.
 
 First layer is `pipeworks` - a package that focuses on building flows out of potentially reusable handlers.
 A flow is basically a set of handlers, where every link in the pipe holds a reference to the handler, and is called a fitting. Very similarly to `async.waterfall`, each handler is passed with the output the previous handler yielded. The `pipeworks` layer takes care of pipe isolation and reuse, and provides a basis for error handling.
